@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#a68634" />
+  <title>Bộ Lạc Thời Tiền Sử — Prehistoric Tribes J2ME Web</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="shell">
+    <div id="app">
+      <!-- Authentic J2ME Stretched Animal-Hide Top Resource Bar -->
+      <header id="top-bar">
+        <div class="hide-bar-inner">
+          <div class="res-strip">
+            <div class="j2me-stat" id="stat-pop" title="Dân số hiện tại / Tối đa">
+              <img id="ico-pop" class="px-icon" alt="Dân" />
+              <span class="px-num" id="res-pop">4/6</span>
+            </div>
+            <div class="j2me-stat" id="stat-food" title="Thức ăn chín (và thịt/cá sống)">
+              <img id="ico-food" class="px-icon" alt="Thức ăn" />
+              <span class="px-num" id="res-cooked">14</span>
+              <span class="px-sub" id="res-raw-sub">(+16)</span>
+            </div>
+            <div class="j2me-stat" id="stat-wood" title="Gỗ">
+              <img id="ico-wood" class="px-icon" alt="Gỗ" />
+              <span class="px-num" id="res-wood">55</span>
+            </div>
+            <div class="j2me-stat" id="stat-stone" title="Đá">
+              <img id="ico-stone" class="px-icon" alt="Đá" />
+              <span class="px-num" id="res-stone">35</span>
+            </div>
+            <div class="j2me-stat" id="stat-bones" title="Xương (săn thú để nâng cấp & rèn đồ Lv.2)">
+              <span class="px-emoji" aria-hidden="true">🦴</span>
+              <span class="px-num" id="res-bones">0</span>
+            </div>
+            <div class="j2me-stat" id="stat-weapons" title="Vũ khí trong kho">
+              <img id="ico-weapons" class="px-icon" alt="Vũ khí" />
+              <span class="px-num" id="res-weapons">0</span>
+            </div>
+          </div>
+
+          <div class="ctrl-strip">
+            <span id="day-label" class="hide-tag">Ngày 1</span>
+            <span id="wave-label" class="hide-tag wave-tag">Đợt 1: 4:00</span>
+            <button id="btn-pause" class="hide-btn" title="Tạm dừng / Tiếp tục (P)">⏸</button>
+            <button id="btn-speed" class="hide-btn" title="Tốc độ 1x / 2x / 3x">1x</button>
+            <button id="btn-mute" class="hide-btn" title="Bật / Tắt âm thanh">🔊</button>
+            <button id="btn-save" class="hide-btn" title="Lưu nhanh">💾</button>
+            <button id="btn-help" class="hide-btn" title="Hướng dẫn thao tác">?</button>
+            <button id="btn-frame-mode" class="hide-btn" title="Chuyển Khung Java Mobile / Toàn màn hình">📱</button>
+          </div>
+        </div>
+        <!-- Jagged stitched leather lower rim -->
+        <div class="hide-edge hide-edge-top" aria-hidden="true"></div>
+      </header>
+
+      <main id="stage-wrap">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Iconic floating Yellow Pixel Smiley Mood Face (top-right like pg_1..3!) -->
+        <button id="tribe-smiley" title="Tâm trạng trung bình của bộ lạc">
+          <img id="ico-smiley" class="px-icon-lg" alt="Tâm trạng" />
+        </button>
+
+        <div id="objective-banner">🎯 Mục tiêu màn chơi</div>
+
+        <!-- Interactive Step-by-Step Touch / Desktop Controls Coach -->
+        <aside id="tutorial-coach" class="tutorial-coach hidden" aria-live="polite">
+          <div class="coach-top">
+            <span id="coach-step-badge" class="coach-badge">Bước 1/6</span>
+            <div id="coach-dots" class="coach-dots" aria-hidden="true"></div>
+            <button id="coach-skip" class="coach-x" title="Bỏ qua hướng dẫn">✕</button>
+          </div>
+          <div class="coach-body">
+            <span id="coach-icon" class="coach-icon">🖐️</span>
+            <div class="coach-copy">
+              <div id="coach-title" class="coach-title">Lướt &amp; phóng to bản đồ</div>
+              <div id="coach-hint" class="coach-hint"></div>
+            </div>
+          </div>
+          <div class="coach-actions">
+            <button id="coach-open-guide" class="coach-btn ghost">📖 Bảng thao tác</button>
+            <button id="coach-next" class="coach-btn primary">Tiếp ▶</button>
+          </div>
+        </aside>
+
+        <div id="toast-container"></div>
+
+        <!-- Compact right-side RTS / Mobile quick controls -->
+        <div id="map-tools">
+          <button id="btn-call-arms" class="mini-tool" title="Hiệu triệu toàn dân (Call to Arms) / Về làm việc">📯</button>
+          <button id="btn-roster" class="mini-tool" title="Danh sách dân làng & kỹ năng">📋</button>
+          <button id="btn-select-warriors" class="mini-tool" title="Chọn tất cả chiến binh (Phím 1)">⚔️</button>
+          <button id="btn-select-idle" class="mini-tool" title="Tìm dân đang rảnh (Phím 2)">🧑</button>
+          <button id="btn-center-chief" class="mini-tool" title="Về Lều Tù Trưởng (Phím 3)">🏠</button>
+          <button id="btn-zoom-in" class="mini-tool" title="Phóng to">＋</button>
+          <button id="btn-zoom-out" class="mini-tool" title="Thu nhỏ">－</button>
+          <button id="btn-touch-mode" class="mini-tool wide" title="Chuyển chế độ chạm di động">✋ Kéo</button>
+        </div>
+
+        <!-- Corner Minimap (hidden in compact Java Mobile frame mode where 3-Map modal is used) -->
+        <div id="minimap-wrap" title="Click để nhảy nhanh hoặc bấm 3-Bản đồ">
+          <canvas id="minimap-canvas" width="168" height="110"></canvas>
+        </div>
+
+        <!-- J2ME Parchment Build & Traps Drawer Popup (toggled by Left Green Soft-Key) -->
+        <div id="build-drawer" class="parchment-drawer hidden" aria-label="Menu Xây Dựng">
+          <div class="drawer-head">
+            <div class="drawer-tabs">
+              <button id="tab-drawer-buildings" class="drawer-tab active">⚒️ Công trình</button>
+              <button id="tab-drawer-traps" class="drawer-tab">🪤 Bẫy</button>
+            </div>
+            <button id="btn-close-build" class="mini-x">✕</button>
+          </div>
+          <div id="build-bar" class="build-grid"></div>
+          <div id="trap-bar" class="build-grid hidden"></div>
+        </div>
+      </main>
+
+      <!-- Live Inspector Ribbon + Authentic J2ME Stretched Animal-Hide Bottom Bar -->
+      <section id="inspector-strip">
+        <div id="inspector-panel"></div>
+      </section>
+
+      <footer id="bottom-dock">
+        <div class="hide-edge hide-edge-bottom" aria-hidden="true"></div>
+        <div class="softkey-bar">
+          <button id="btn-soft-left" class="softkey-btn" title="Mở Menu Xây Dựng (Phím B)">
+            <img id="ico-soft-green" class="px-icon-btn" alt="Xây" />
+            <span class="sk-label">Xây dựng</span>
+          </button>
+
+          <div class="j2me-shortcuts">
+            <button id="btn-sc-info" class="etched-btn" title="Ẩn/Hiện mục tiêu">1-i</button>
+            <button id="btn-sc-prev" class="etched-btn" title="Dân trước (Phím 7)">7 ◀</button>
+            <button id="btn-sc-next" class="etched-btn" title="Dân kế tiếp (Phím 9)">▶ 9</button>
+            <button id="btn-sc-map" class="etched-btn" title="Mở Bản đồ da thú (Phím M)">
+              <span>3-</span><img id="ico-map" class="px-icon-sm" alt="Bản đồ" />
+            </button>
+          </div>
+
+          <button id="btn-soft-right" class="softkey-btn" title="Hủy lệnh / Mở Menu chính (Esc)">
+            <span class="sk-label" id="soft-right-label">Menu</span>
+            <img id="ico-soft-red" class="px-icon-btn" alt="Menu" />
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Authentic J2ME Full-Screen Parchment Minimap Overlay (like yt_2.jpg!) -->
+  <div id="minimap-overlay" class="overlay hidden">
+    <div class="j2me-map-frame">
+      <div class="j2me-map-title">BẢN ĐỒ BỘ LẠC (CHẠM ĐỂ ĐI TỚI)</div>
+      <div class="j2me-map-well">
+        <canvas id="modal-minimap-canvas" width="320" height="210"></canvas>
+      </div>
+      <div class="j2me-map-footer">
+        <span class="map-legend">🟨 Làng bạn • 🟥 Địch • 🟧 Ma mút • 🟫 Sương mù</span>
+        <button id="btn-close-minimap" class="j2me-btn danger">✕ Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start / Level Select Modal (Stretched Animal-Hide Retro Style) -->
+  <div id="menu-overlay" class="overlay">
+    <div class="modal-card">
+      <div class="logo-banner">
+        <h1 class="stone-title">BỘ LẠC THỜI TIỀN SỬ</h1>
+        <div class="stone-sub">PREHISTORIC TRIBES • PHONG CÁCH JAVA 2008</div>
+      </div>
+      <p class="modal-sub">Tái hiện giao diện da thú &amp; đồ họa pixel kinh điển của bản Java Mobile 2008 — chặt cây, đào đá, nấu ăn, thả tim sinh em bé, tập Gym &amp; đánh bộ lạc ăn thịt người!</p>
+      <div class="menu-top-actions">
+        <button id="btn-continue" class="j2me-btn success hidden">▶ Tiếp tục ván đang chơi</button>
+        <button id="btn-open-help" class="j2me-btn">📖 Hướng dẫn thao tác</button>
+        <button id="btn-open-cheat" class="j2me-btn cheat-entry" title="Chỉnh tài nguyên, dân làng, vũ khí &amp; tiện ích nhanh">⚡ Bảng Cheat</button>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </div>
+  </div>
+
+  <!-- Visual Controls & Gestures Guide Modal -->
+  <div id="help-modal" class="overlay hidden">
+    <div class="modal-card help-card">
+      <div class="help-head">
+        <h2 class="stone-h2">📖 BỘ HƯỚNG DẪN THAO TÁC</h2>
+        <button id="btn-close-help-x" class="mini-x" title="Đóng">✕</button>
+      </div>
+
+      <div class="help-tabs" role="tablist" aria-label="Chế độ hướng dẫn">
+        <button class="help-tab active" data-help-tab="touch" role="tab" aria-selected="true">📱 Cảm ứng (Tay)</button>
+        <button class="help-tab" data-help-tab="pc" role="tab" aria-selected="false">🖱️ Chuột &amp; Phím</button>
+        <button class="help-tab" data-help-tab="rules" role="tab" aria-selected="false">🏕️ Mẹo sinh tồn</button>
+      </div>
+
+      <div class="help-pane" data-help-pane="touch">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-ico">👆</div>
+            <div class="guide-txt">
+              <strong>Chạm 1 lần — Chọn &amp; Ra lệnh</strong>
+              <span>Chạm dân để chọn, sau đó chạm vào cây, đá, bụi quả, hồ cá, nhà đang xây hoặc địch để ra lệnh (có vòng sóng xác nhận).</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico double">👆👆</div>
+            <div class="guide-txt">
+              <strong>Chạm đúp dân — Chọn cả nhóm</strong>
+              <span>Chạm 2 lần liên tiếp vào 1 người dân để chọn nhanh toàn bộ dân cùng nghề ở gần đó.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🖐️</div>
+            <div class="guide-txt">
+              <strong>Vuốt 1 ngón — Lướt bản đồ</strong>
+              <span>Giữ và vuốt 1 ngón trên bản đồ để di chuyển góc nhìn mượt có quán tính.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🤏</div>
+            <div class="guide-txt">
+              <strong>2 ngón chụm / mở — Zoom</strong>
+              <span>Đặt 2 ngón tay lên màn hình rồi tách ra hoặc khép lại để phóng to / thu nhỏ ngay tại chỗ.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🔲</div>
+            <div class="guide-txt">
+              <strong>Nút ✋ Kéo ↔ 🔲 Khoanh</strong>
+              <span>Bấm nút ở cạnh phải để chuyển sang chế độ kéo khung hình chữ nhật quét chọn nhiều quân một lúc.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🏗️</div>
+            <div class="guide-txt">
+              <strong>Đặt xây công trình bằng tay</strong>
+              <span>Bấm nút <b>Xanh lá</b> góc dưới trái → chọn nhà → kéo bóng nhà tới chỗ màu xanh → bấm <b>✅ Đặt xây</b>.</span>
+            </div>
+          </div>
+          <div class="guide-card full">
+            <div class="guide-ico">⚡</div>
+            <div class="guide-txt">
+              <strong>Nút tắt nhanh quanh màn hình</strong>
+              <span><b>📯</b> Hiệu triệu toàn dân • <b>📋</b> Danh sách dân • <b>⚔️</b> Chọn chiến binh • <b>🧑</b> Tìm dân rảnh • <b>🏠</b> Về Lều Tù Trưởng • <b>7◀ / ▶9</b> Đổi từng dân • <b>3-🗺</b> Bản đồ lớn • <b>Nút Đỏ</b> Hủy / Mở Menu.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-pane hidden" data-help-pane="pc">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-ico">🖱️</div>
+            <div class="guide-txt">
+              <strong>Chuột trái — Chọn &amp; Khoanh vùng</strong>
+              <span><b>Click trái</b> chọn 1 dân hoặc mở bảng điều khiển công trình (rèn vũ khí, nâng cấp Lv.2, sửa/phá nhà, phép Shaman). <b>Giữ &amp; kéo chuột trái</b> để khoanh chọn nhiều quân; click đất trống để bỏ chọn.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">👉</div>
+            <div class="guide-txt">
+              <strong>Chuột phải — Ra lệnh thông minh</strong>
+              <span>Chọn dân rồi <b>Click phải</b> vào đất trống (di chuyển), cây/đá/quả/cá (thu thập), thú hoang/địch (săn &amp; đánh), móng nhà hư/chưa xong (xây/sửa), Lều Dân (ngủ) hoặc Bếp, Xưởng, Gym, Bãi Ném, Disco, Đền, PIA, Tháp Canh (làm việc/tập luyện).</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🏗️</div>
+            <div class="guide-txt">
+              <strong>Xây nhà, đặt bẫy &amp; niệm phép</strong>
+              <span>Bấm <b>Xây dựng</b> (<code>B</code>) → chọn công trình/bẫy → rê chuột tới vị trí <b>bóng xanh</b> → <b>Click trái</b> để đặt, <b>Click phải</b> hoặc <code>Esc</code> để hủy. Chọn phép ở Đền Pháp Sư rồi <b>Click trái</b> vùng cần thả phép.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🔎</div>
+            <div class="guide-txt">
+              <strong>Lướt bản đồ &amp; Phóng to / Thu nhỏ</strong>
+              <span><b>Cuộn con lăn chuột</b> để phóng to/thu nhỏ tại con trỏ. <b>Giữ chuột giữa + kéo</b> hoặc giữ <code>Space</code> + <b>kéo chuột trái</b> để lướt bản đồ. Click/kéo trên <b>Minimap</b> góc dưới phải để nhảy nhanh.</span>
+            </div>
+          </div>
+          <div class="guide-card full">
+            <div class="guide-ico">⌨️</div>
+            <div class="guide-txt">
+              <strong>Phím tắt &amp; Nút nhanh RTS chuẩn Java 2008</strong>
+              <span><code>WASD</code>/Mũi tên lướt map • <code>B</code> Xây dựng • <code>M</code> Bản đồ lớn • <code>1</code> Chiến binh • <code>2</code> Dân rảnh • <code>3</code> Về Lều • <code>7</code>/<code>9</code> Đổi dân • <code>P</code> Tạm dừng • <code>Esc</code> Hủy • Nút phải: <b>📯</b> Hiệu triệu &amp; <b>📋</b> Danh sách dân.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-pane hidden" data-help-pane="rules">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-ico">🔥</div>
+            <div class="guide-txt">
+              <strong>Nấu ăn &amp; Giữ tâm trạng vui</strong>
+              <span>Xây <b>Bếp Lửa</b> để nấu thịt/cá sống thành đồ ăn chín (x2 khẩu phần). Dân no và ngủ đủ sẽ vui vẻ (mặt cười vàng ☺).</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">❤️</div>
+            <div class="guide-txt">
+              <strong>Thả tim &amp; Sinh em bé</strong>
+              <span>Xây thêm <b>Lều Dân</b> (+4 sức chứa). Cặp Nam + Nữ vui vẻ gần lều sẽ tự thả tim sinh em bé đội nơ hồng, lớn lên thành dân mới!</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">⚔️</div>
+            <div class="guide-txt">
+              <strong>Rèn vũ khí &amp; Tập Gym</strong>
+              <span>Xây <b>Xưởng Vũ Khí</b> rèn Chùy/Giáo (có nút <em>Dừng rèn</em> khi tiết kiệm gỗ), trang bị cho dân rồi cho tập tại <b>Sân Tập (Gym)</b> lên tối đa 3 sao ★.</span>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-ico">🛡️</div>
+            <div class="guide-txt">
+              <strong>Chống tập kích &amp; Săn Ma Mút</strong>
+              <span>Chú ý đồng hồ <b>Đợt địch</b> ở thanh trên. Tập hợp chiến binh bằng nút <b>⚔️</b> để đẩy lùi tập kích hoặc săn Voi Ma Mút kiếm nhiều thịt!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-footer">
+        <button id="btn-start-tutorial" class="j2me-btn success">🎓 Tập thao tác trực tiếp (6 bước)</button>
+        <button id="btn-close-help" class="j2me-btn primary">Đã hiểu, vào làng thôi!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Villager Roster Modal (authentic 2008 Villagers List!) -->
+  <div id="roster-modal" class="overlay hidden">
+    <div class="modal-card roster-card">
+      <div class="help-head">
+        <h2 class="stone-h2">📋 DANH SÁCH THÀNH VIÊN BỘ LẠC</h2>
+        <button id="btn-close-roster" class="mini-x" title="Đóng">✕</button>
+      </div>
+      <div id="roster-list" class="roster-list"></div>
+    </div>
+  </div>
+
+  <!-- Campaign Story Intro Dialogue Modal -->
+  <div id="story-modal" class="overlay hidden">
+    <div class="modal-card story-card">
+      <h2 id="story-title" class="stone-h2">🏕️ CỐT TRUYỆN</h2>
+      <div id="story-lines" class="story-lines"></div>
+      <button id="btn-close-story" class="j2me-btn primary">⚔️ Vào trận thôi!</button>
+    </div>
+  </div>
+
+  <!-- Hidden-in-Menu Cheat Panel Modal -->
+  <div id="cheat-modal" class="overlay cheat-overlay hidden" role="dialog" aria-modal="true" aria-label="Bảng Cheat Bộ Lạc">
+    <div class="modal-card cheat-card">
+      <div class="help-head">
+        <h2 class="stone-h2">⚡ BẢNG CHEAT BỘ LẠC</h2>
+        <button id="btn-close-cheat-x" class="mini-x" title="Đóng">✕</button>
+      </div>
+
+      <div id="cheat-live-summary" class="cheat-status-bar">
+        Đang áp dụng cho ván hiện tại — số nhập vượt luôn giới hạn kho &amp; lều dân.
+      </div>
+      <div id="cheat-feedback" class="cheat-feedback hidden" aria-live="polite"></div>
+
+      <!-- 1. Resources -->
+      <section class="cheat-section">
+        <div class="cheat-sec-head">
+          <h3>🪵 1. Tài nguyên</h3>
+          <button id="btn-cheat-res-500" class="cheat-mini-btn" type="button">+500 tất cả</button>
+        </div>
+        <div class="cheat-grid">
+          <label class="cheat-field">
+            <span>🪵 Gỗ <em id="cheat-cur-wood" class="cheat-cur">0</em></span>
+            <input id="cheat-res-wood" class="cheat-input" type="number" inputmode="numeric" min="0" max="99999" value="500" />
+          </label>
+          <label class="cheat-field">
+            <span>🪨 Đá <em id="cheat-cur-stone" class="cheat-cur">0</em></span>
+            <input id="cheat-res-stone" class="cheat-input" type="number" inputmode="numeric" min="0" max="99999" value="500" />
+          </label>
+          <label class="cheat-field">
+            <span>🍖 Đồ chín <em id="cheat-cur-cookedFood" class="cheat-cur">0</em></span>
+            <input id="cheat-res-cookedFood" class="cheat-input" type="number" inputmode="numeric" min="0" max="99999" value="300" />
+          </label>
+          <label class="cheat-field">
+            <span>🥩 Thịt/Cá sống <em id="cheat-cur-rawFood" class="cheat-cur">0</em></span>
+            <input id="cheat-res-rawFood" class="cheat-input" type="number" inputmode="numeric" min="0" max="99999" value="200" />
+          </label>
+          <label class="cheat-field">
+            <span>🦴 Xương <em id="cheat-cur-bones" class="cheat-cur">0</em></span>
+            <input id="cheat-res-bones" class="cheat-input" type="number" inputmode="numeric" min="0" max="99999" value="100" />
+          </label>
+        </div>
+        <div class="cheat-actions">
+          <button id="btn-cheat-res-add" class="j2me-btn success" type="button">➕ Cộng thêm</button>
+          <button id="btn-cheat-res-set" class="j2me-btn primary" type="button">＝ Đặt đúng số</button>
+        </div>
+      </section>
+
+      <!-- 2. Villagers / Army -->
+      <section class="cheat-section">
+        <div class="cheat-sec-head">
+          <h3>🧑 2. Gọi thêm người / quân <em id="cheat-cur-pop" class="cheat-cur">0/0</em></h3>
+        </div>
+        <div class="cheat-grid cheat-grid-pop">
+          <label class="cheat-field">
+            <span>Số lượng (1–50)</span>
+            <input id="cheat-pop-count" class="cheat-input" type="number" inputmode="numeric" min="1" max="50" value="5" />
+          </label>
+          <label class="cheat-field">
+            <span>Loại người / lính</span>
+            <select id="cheat-pop-role" class="cheat-select">
+              <option value="worker">🧑 Dân Làng thường</option>
+              <option value="scout">🕵️ Trinh Sát PIA</option>
+              <option value="club">🏏 Chiến Binh Chùy</option>
+              <option value="stone_throw">🪨 Lính Ném Đá</option>
+              <option value="spear">🔱 Chiến Binh Phóng Lao</option>
+              <option value="stone_axe">🪓 Chiến Binh Rìu Đá</option>
+              <option value="bone_mace">🦴 Vệ Binh Chùy Xương</option>
+              <option value="tomahawk">🪃 Xạ Thủ Rìu Ném</option>
+              <option value="baby">🍼 Em Bé</option>
+            </select>
+          </label>
+          <label class="cheat-field">
+            <span>Cấp sao (Gym / Ném)</span>
+            <select id="cheat-pop-stars" class="cheat-select">
+              <option value="0">0★ Mặc định</option>
+              <option value="1">1★ Tân binh</option>
+              <option value="2">2★ Thành thạo</option>
+              <option value="3">3★ Tinh nhuệ</option>
+              <option value="4">4★ Cao thủ</option>
+              <option value="5">5★ Huyền thoại</option>
+            </select>
+          </label>
+          <label class="cheat-field">
+            <span>Giới tính</span>
+            <select id="cheat-pop-gender" class="cheat-select">
+              <option value="auto">⚖️ Cân bằng Nam/Nữ</option>
+              <option value="M">♂ Toàn Nam</option>
+              <option value="F">♀ Toàn Nữ</option>
+            </select>
+          </label>
+        </div>
+        <div class="cheat-actions">
+          <button id="btn-cheat-spawn" class="j2me-btn success" type="button">✨ Gọi ngay quanh Lều Tù Trưởng</button>
+        </div>
+      </section>
+
+      <!-- 3. Weapons Stockpile -->
+      <section class="cheat-section">
+        <div class="cheat-sec-head">
+          <h3>⚔️ 3. Vũ khí trong kho</h3>
+          <button id="btn-cheat-wpn-20" class="cheat-mini-btn" type="button">+20 mỗi loại</button>
+        </div>
+        <div class="cheat-grid">
+          <label class="cheat-field">
+            <span>🏏 Chùy Gỗ <em id="cheat-cur-club" class="cheat-cur">0</em></span>
+            <input id="cheat-wpn-club" class="cheat-input" type="number" inputmode="numeric" min="0" max="9999" value="10" />
+          </label>
+          <label class="cheat-field">
+            <span>🪨 Đá Ném <em id="cheat-cur-stone_throw" class="cheat-cur">0</em></span>
+            <input id="cheat-wpn-stone_throw" class="cheat-input" type="number" inputmode="numeric" min="0" max="9999" value="10" />
+          </label>
+          <label class="cheat-field">
+            <span>🔱 Giáo Đá <em id="cheat-cur-spear" class="cheat-cur">0</em></span>
+            <input id="cheat-wpn-spear" class="cheat-input" type="number" inputmode="numeric" min="0" max="9999" value="10" />
+          </label>
+          <label class="cheat-field">
+            <span>🪓 Rìu Đá <em id="cheat-cur-stone_axe" class="cheat-cur">0</em></span>
+            <input id="cheat-wpn-stone_axe" class="cheat-input" type="number" inputmode="numeric" min="0" max="9999" value="10" />
+          </label>
+          <label class="cheat-field">
+            <span>🦴 Chùy Xương <em id="cheat-cur-bone_mace" class="cheat-cur">0</em></span>
+            <input id="cheat-wpn-bone_mace" class="cheat-input" type="number" inputmode="numeric" min="0" max="9999" value="10" />
+          </label>
+          <label class="cheat-field">
+            <span>🪃 Rìu Ném <em id="cheat-cur-tomahawk" class="cheat-cur">0</em></span>
+            <input id="cheat-wpn-tomahawk" class="cheat-input" type="number" inputmode="numeric" min="0" max="9999" value="10" />
+          </label>
+        </div>
+        <div class="cheat-actions">
+          <button id="btn-cheat-wpn-add" class="j2me-btn success" type="button">➕ Cộng thêm</button>
+          <button id="btn-cheat-wpn-set" class="j2me-btn primary" type="button">＝ Đặt đúng số</button>
+        </div>
+      </section>
+
+      <!-- 4. Quick Utilities -->
+      <section class="cheat-section">
+        <div class="cheat-sec-head">
+          <h3>✨ 4. Tiện ích nhanh</h3>
+        </div>
+        <div class="cheat-quick-grid">
+          <button id="btn-cheat-reveal" class="cheat-quick-btn" type="button">🗺️ Mở hết bản đồ</button>
+          <button id="btn-cheat-finish-bld" class="cheat-quick-btn" type="button">🏗️ Xây &amp; nâng cấp ngay</button>
+          <button id="btn-cheat-restore" class="cheat-quick-btn" type="button">❤️ Hồi đầy toàn dân</button>
+          <button id="btn-cheat-spells" class="cheat-quick-btn" type="button">🔮 Hồi phép Shaman</button>
+          <button id="btn-cheat-unlock-levels" class="cheat-quick-btn" type="button">🔓 Mở khoá cả 5 màn</button>
+          <button id="btn-cheat-clear-enemies" class="cheat-quick-btn danger" type="button">💀 Xoá địch trên map</button>
+        </div>
+      </section>
+
+      <div class="help-footer">
+        <button id="btn-cheat-play" class="j2me-btn success" type="button">▶ Vào ván chơi ngay</button>
+        <button id="btn-close-cheat" class="j2me-btn" type="button">☰ Quay lại Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory / Defeat Modal -->
+  <div id="end-overlay" class="overlay hidden">
+    <div class="modal-card end-card">
+      <h2 id="end-title" class="stone-h2">🏆 CHIẾN THẮNG!</h2>
+      <p id="end-subtitle" class="modal-sub"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="end-actions">
+        <button id="btn-next-level" class="j2me-btn success hidden">➡ Màn tiếp theo</button>
+        <button id="btn-replay" class="j2me-btn primary">🔄 Chơi lại</button>
+        <button id="btn-end-menu" class="j2me-btn">☰ Về Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
